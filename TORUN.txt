@@ -1,0 +1,59 @@
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install Flask Werkzeug
+$env:FLASK_APP="app.py"
+$env:FLASK_ENV="development"
+flask init-db
+flask run
+
+
+
+
+
+How Your Chatbot Works: A Simple Explanation
+1. Setting Up the Restaurant (The Database - schema.sql & flask init-db)
+
+schema.sql (The Blueprint): This file is like the architect's blueprint for your restaurant. It tells you exactly what kind of tables you need (e.g., a "Customers" table, a "Menu Items" table, a "Daily Specials" table, and a "General Info" table for quick answers). It defines what kind of information each table will hold (like customer names, dish prices, or the day's special).
+flask init-db (Building and Stocking): When you run this command, it's like actually building the tables according to the blueprint. Then, you stock them with initial information – like adding standard greetings, basic fee info, default timetables, and course lists to the "General Info," "Timetable," and "Courses" tables.
+2. Your Chat Window (The Frontend - chatbot.html & static/js/chatbot.js)
+
+chatbot.html (The Customer's View): This is the actual chat window you see on your screen – the input box where you type, the "Send" button, and the area where messages appear.
+static/js/chatbot.js (The Waiter/Host): This is the part that interacts directly with you, the user.
+Listening: It constantly watches the input box. When you type something and press "Send" (or Enter), it grabs your message.
+Sending Order to Kitchen: It then takes your message and sends it off to the "kitchen" (the server, or app.py) to get a response.
+Receiving and Presenting: When a reply comes back from the kitchen, the "waiter" doesn't just display it blindly.
+Simple Reply: If the kitchen sends back a simple text message (like "Hello!"), the waiter just puts it directly into the chat.
+Special Request (Timetable/Courses): If the kitchen sends back a special "package" of data (like a list of all classes for a timetable, or all details for courses), the waiter knows it needs to do more. It carefully takes that raw data, builds a neat, easy-to-read table right there in the chat window, and then displays the table to you.
+3. The Server (The Backend - app.py, chatbot_core.py, database.py)
+
+app.py (The Front Desk/Traffic Controller): This is the main manager of your restaurant.
+
+Receiving Orders: It's constantly waiting for orders (your messages) from the "waiter" (chatbot.js).
+Passing to the Chef: When it gets your message, it immediately passes it to the "head chef" (chatbot_core.py) to figure out what to do.
+Sending Back to Waiter: Whatever the "head chef" prepares (a simple answer or a structured data package), the "front desk" takes it and sends it back to the "waiter" (chatbot.js) to display to you.
+chatbot_core.py (The Head Chef - The Brain of the Chatbot): This is where the magic happens and the chatbot "thinks."
+
+Initial Check: First, it quickly checks if your message is a super common one (like "hello" or "thank you"). If it is, it gives a quick, direct reply.
+Understanding the Request: If not, it tries to understand what you're asking for by looking for keywords (like "timetable," "courses," "fees," etc.) in your message.
+Asking the Memory Keeper: Once it has an idea, it asks the "memory keeper" (database.py): "Hey, do you have any general knowledge about these keywords?"
+Intelligent Action:
+If the "memory keeper" says, "Yes, I have a general answer for 'fees'," the "head chef" just takes that text answer and sends it back.
+But if the "memory keeper" says, "Yes, I know you're asking for a 'timetable' (or 'courses') and I have that type of data ready," then the "head chef" makes a specific request to the "memory keeper" for the detailed timetable data (e.g., all classes for 'B.Tech CSE 3rd Sem') or course data.
+Preparing the Response: Finally, the "head chef" prepares the response – either a simple text message or that special "package" of detailed data (like the full list of timetable entries or course details) – and sends it back to the "front desk" (app.py).
+database.py (The Memory Keeper/Librarian): This is where all the university information is stored and retrieved.
+
+Connecting to the Books: It connects to the actual database file, which is like a library full of organized information.
+Looking Up General Answers: When the "head chef" asks for general knowledge, the "memory keeper" looks it up in the chatbot_kb table (your "General Info" book).
+Fetching Specific Data: When the "head chef" makes a specific request for a "timetable" or "courses," the "memory keeper" goes to the timetables or courses tables (your "Daily Specials" or "Menu Items" books), fetches all the relevant raw data (like every class, every time, every room), and gives it back to the "head chef."
+So, the whole flow for "Show me the timetable" looks like this:
+
+You type "Show me the timetable" in the chat window.
+The chatbot.js (Waiter) sends your message to app.py.
+The app.py (Front Desk) passes it to chatbot_core.py.
+The chatbot_core.py (Head Chef) sees "timetable," asks database.py for general info about "timetable."
+The database.py (Memory Keeper) finds the "timetable_general" entry in chatbot_kb, sends back its category and introductory text.
+The chatbot_core.py (Head Chef) realizes it's a "timetable" request. It then specifically asks database.py for all the "B.Tech CSE 3rd Sem" timetable entries.
+The database.py (Memory Keeper) retrieves all those timetable rows and sends them back to chatbot_core.py.
+The chatbot_core.py (Head Chef) creates a special data package containing the introductory text and all the timetable rows, and sends it to app.py.
+The app.py (Front Desk) sends this package back to chatbot.js.
+The chatbot.js (Waiter) receives the package, sees it's a "timetable" type, takes the raw data, and builds a nice HTML table right in your chat window, showing you the full timetable.

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to University Chatbot{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <h1>Welcome to the University Information Chatbot!</h1>
+        <p>Your one-stop solution for all university-related queries.</p>
+        <div class="hero-buttons">
+            {% if not session.logged_in %}
+                <a href="{{ url_for('login') }}" class="btn primary-btn">Login</a>
+                <a href="{{ url_for('register') }}" class="btn secondary-btn">Register</a>
+            {% else %}
+                <p>Hello, {{ session.username }}! Ready to chat?</p>
+                <a href="{{ url_for('chatbot') }}" class="btn primary-btn">Go to Chatbot</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2>What I can help you with:</h2>
+        <div class="feature-list">
+            <div class="feature-item">
+                <h3><i class="icon-fees"></i>Fees Information</h3>
+                <p>Get details on course fees, payment schedules, and scholarships.</p>
+            </div>
+            <div class="feature-item">
+                <h3><i class="icon-courses"></i>Course Details</h3>
+                <p>Explore available courses, programs, and specialization options.</p>
+            </div>
+            <div class="feature-item">
+                <h3><i class="icon-deadlines"></i>Assignment Deadlines</h3>
+                <p>Stay updated with all your assignment submission dates.</p>
+            </div>
+            <div class="feature-item">
+                <h3><i class="icon-timetable"></i>Timetables</h3>
+                <p>Access class, exam, internal exam, and lab timetables.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Need help? Start chatting!</h2>
+        {% if not session.logged_in %}
+            <p>Login or register to access the full features of our intelligent chatbot.</p>
+            <a href="{{ url_for('login') }}" class="btn primary-btn">Get Started Now</a>
+        {% else %}
+            <p>Click below to open the chatbot and ask your questions.</p>
+            <a href="{{ url_for('chatbot') }}" class="btn primary-btn">Launch Chatbot</a>
+        {% endif %}
+    </section>
+{% endblock %}

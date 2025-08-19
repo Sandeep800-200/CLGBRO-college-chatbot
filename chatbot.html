@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with the Bot - University Chatbot{% endblock %}
+
+{% block content %}
+    <section class="chatbot-section">
+        <h2>University Information Chatbot</h2>
+        <p class="welcome-message">Hello, <span id="username-display">{{ username }}</span>! Ask me anything about fees, courses, timetables, and more.</p>
+
+        <div class="chat-container">
+            <div id="chat-box" class="chat-box">
+                <div class="message bot-message">
+                    <p>Hello! I'm your University Information Bot. How can I help you today?</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Type your message here...">
+                <button id="send-button" class="btn primary-btn">Send</button>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script>
+        // Pass the API endpoint URL to JavaScript
+        const chatbotApiUrl = "{{ url_for('get_chatbot_response') }}";
+    </script>
+{% endblock %}
